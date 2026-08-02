@@ -10,9 +10,7 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
-  const [bannerVisible, setBannerVisible] = useState(() => {
-    return sessionStorage.getItem('hideConstructionBanner') !== 'true';
-  });
+  const [bannerVisible, setBannerVisible] = useState(true);
 
   useEffect(() => {
     // Ensure body light-theme class is removed

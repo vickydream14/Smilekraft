@@ -314,8 +314,8 @@ body.light-theme .construction-text {
 @media (max-width: 768px) {
     .construction-banner {
         height: auto;
-        min-height: 40px;
-        padding: 6px 36px 6px 12px;
+        min-height: 44px;
+        padding: 8px 36px 8px 12px;
     }
 
     .construction-banner-content {
@@ -329,7 +329,7 @@ body.light-theme .construction-text {
     }
 
     .nav.has-banner {
-        top: 52px;
+        top: 68px;
     }
 }
 
