@@ -2,9 +2,7 @@ import { useState } from 'react';
 import { Wrench, X } from 'lucide-react';
 
 export default function ConstructionBanner({ onDismiss }) {
-  const [isVisible, setIsVisible] = useState(() => {
-    return sessionStorage.getItem('hideConstructionBanner') !== 'true';
-  });
+  const [isVisible, setIsVisible] = useState(true);
 
   const handleDismiss = () => {
     setIsVisible(false);

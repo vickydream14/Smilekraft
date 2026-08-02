@@ -81,7 +81,7 @@ export default function Contact() {
               <div>
                 <div className="booking-contact-label">Email</div>
                 <div className="booking-contact-value">
-                  <a href="mailto:hello@smilekraft.com" style={{ color: 'inherit' }}>hello@smilekraft.com</a>
+                  <a href="mailto:thesmilekraft2013@gmail.com" style={{ color: 'inherit' }}>thesmilekraft2013@gmail.com</a>
                 </div>
               </div>
             </div>
@@ -123,7 +123,7 @@ export default function Contact() {
               <div>
                 <div className="booking-contact-label">Clinic Hours</div>
                 <div className="booking-contact-value">
-                  Mon – Sat: 9:00 AM – 8:00 PM
+                  Mon – Sat: 10 AM – 1 PM & 4 PM – 9 PM
                 </div>
               </div>
             </div>

@@ -663,7 +663,7 @@ export default function Home() {
                   </div>
                   <div>
                     <div className="booking-contact-label">Email</div>
-                    <div className="booking-contact-value">hello@smilekraft.com</div>
+                    <div className="booking-contact-value">thesmilekraft2013@gmail.com</div>
                   </div>
                 </div>
                 <div className="booking-contact-item">
@@ -681,7 +681,7 @@ export default function Home() {
                   </div>
                   <div>
                     <div className="booking-contact-label">Hours</div>
-                    <div className="booking-contact-value">Mon – Sat: 9:00 AM – 8:00 PM</div>
+                    <div className="booking-contact-value">Mon – Sat: 10 AM – 1 PM & 4 PM – 9 PM</div>
                   </div>
                 </div>
               </div>

@@ -61,7 +61,6 @@ button {
     outline: none;
     font-family: inherit
 }
-
 @media (pointer:fine) {
 
     body,
@@ -108,6 +107,20 @@ button {
 .cursor-ring.click {
     transform: translate(-50%, -50%)scale(.8)
 }
+
+@media (max-width: 768px) {
+    body,
+    a,
+    button {
+        cursor: auto !important;
+    }
+
+    .cursor-dot,
+    .cursor-ring {
+        display: none !important;
+    }
+}
+
 
 .preloader {
     background: var(--navy-deep);
@@ -316,7 +329,7 @@ body.light-theme .construction-text {
     }
 
     .nav.has-banner {
-        top: 40px;
+        top: 52px;
     }
 }
 
@@ -784,10 +797,12 @@ body.light-theme .construction-text {
 .about-image-main {
     background: linear-gradient(145deg, var(--navy-light), var(--blue-accent));
     border: 1px solid #d4af3714;
-    width: 88%;
+    width: 100%;
     height: 100%;
+    min-height: 400px;
     position: relative;
-    overflow: hidden
+    overflow: hidden;
+    border-radius: 16px;
 }
 
 .about-image-accent {
@@ -1742,9 +1757,18 @@ body.light-theme .construction-text {
         bottom: -12px
     }
 
+    .about-visual {
+        max-width: 500px;
+        height: auto;
+        min-height: unset;
+        margin: 0 auto;
+        margin-bottom: 40px;
+    }
+
     .about-text {
         text-align: center;
-        padding-right: 0
+        padding-right: 0;
+        margin-top: 10px;
     }
 
     .section-label {
