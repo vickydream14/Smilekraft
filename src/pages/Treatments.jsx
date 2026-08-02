@@ -2,6 +2,9 @@ import { useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
+import dentalImg from '../assets/treatments/dental.jpg';
+import skinStockImg from '../assets/treatments/stock-skin.jpg';
+import hairImg from '../assets/treatments/hair.jpg';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -126,7 +129,13 @@ export default function Treatments() {
         {/* Treatment 01: Dental Services */}
         <section className="treatment-section">
           <div className="treatment-grid">
-            <div className="treatment-visual reveal-left" />
+            <div className="treatment-visual reveal-left" style={{ overflow: 'hidden', borderRadius: '16px', border: '1px solid var(--border-color)', boxShadow: '0 20px 50px rgba(0,0,0,0.4)', minHeight: '380px' }}>
+              <img 
+                src={dentalImg} 
+                alt="Cosmetic Dentistry & Smile Transformation" 
+                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+              />
+            </div>
             <div className="treatment-text reveal-right">
               <h2 className="section-title" style={{ fontSize: '2.5rem' }}>
                 <span className="gold">01.</span> Dental Services
@@ -156,7 +165,13 @@ export default function Treatments() {
         {/* Treatment 02: Skin & Aesthetic Treatments (Reverse Layout) */}
         <section className="treatment-section">
           <div className="treatment-grid reverse">
-            <div className="treatment-visual reveal-right" />
+            <div className="treatment-visual reveal-right" style={{ overflow: 'hidden', borderRadius: '16px', border: '1px solid var(--border-color)', boxShadow: '0 20px 50px rgba(0,0,0,0.4)', minHeight: '380px' }}>
+              <img 
+                src={skinStockImg} 
+                alt="Skin Rejuvenation & Hydrafacial Aesthetic Procedure" 
+                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+              />
+            </div>
             <div className="treatment-text reveal-left">
               <h2 className="section-title" style={{ fontSize: '2.5rem' }}>
                 <span className="gold">02.</span> Skin & Aesthetics
@@ -182,7 +197,13 @@ export default function Treatments() {
         {/* Treatment 03: Hair Treatments */}
         <section className="treatment-section">
           <div className="treatment-grid">
-            <div className="treatment-visual reveal-left" />
+            <div className="treatment-visual reveal-left" style={{ overflow: 'hidden', borderRadius: '16px', border: '1px solid var(--border-color)', boxShadow: '0 20px 50px rgba(0,0,0,0.4)', minHeight: '380px' }}>
+              <img 
+                src={hairImg} 
+                alt="Hair Restoration & Scalp Therapy" 
+                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+              />
+            </div>
             <div className="treatment-text reveal-right">
               <h2 className="section-title" style={{ fontSize: '2.5rem' }}>
                 <span className="gold">03.</span> Hair Treatments
@@ -209,7 +230,7 @@ export default function Treatments() {
           <p className="cta-desc reveal">
             Experience the SmileKraft difference with a personalized assessment.
           </p>
-          <button className="btn-primary reveal" onClick={() => window.open('https://wa.me/919876543210?text=Hi%20SmileKraft,%20I%20would%20like%20to%20book%20an%20assessment.', '_blank')}>
+          <button className="btn-primary reveal" onClick={() => window.open('https://wa.me/919600088199?text=Hi%20SmileKraft,%20I%20would%20like%20to%20book%20an%20assessment.', '_blank')}>
             <span>Book Assessment</span>
           </button>
         </section>

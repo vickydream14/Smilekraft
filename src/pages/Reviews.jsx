@@ -63,11 +63,11 @@ export default function Reviews() {
   useGSAP(() => {
     // Scroll reveal animations
     gsap.utils.toArray('.reveal').forEach((el) => {
-      gsap.fromTo(el, 
+      gsap.fromTo(el,
         { opacity: 0, y: 50 },
         {
-          scrollTrigger: { 
-            trigger: el, 
+          scrollTrigger: {
+            trigger: el,
             start: 'top 92%',
             toggleActions: 'play none none reverse'
           },
@@ -81,7 +81,7 @@ export default function Reviews() {
   }, { scope: containerRef });
 
   const handleWhatsAppRedirect = () => {
-    window.open('https://wa.me/919876543210?text=Hi%20SmileKraft,%20I%20would%20like%20to%20book%20a%20consultation.', '_blank');
+    window.open('https://wa.me/919600088199?text=Hi%20SmileKraft,%20I%20would%20like%20to%20book%20a%20consultation.', '_blank');
   };
 
   return (
@@ -96,17 +96,17 @@ export default function Reviews() {
         <h1 className="section-title">
           Google Maps <span className="gold">Reviews</span>
         </h1>
-        <p className="hero-subtitle" style={{ margin: '0 auto 20px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+        <p className="hero-subtitle" style={{ margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
           <Award size={18} color="var(--gold-light)" /> 5.0 Rating • Verified Patient Feedback
         </p>
       </header>
 
-      <main style={{ padding: '0 48px 120px' }}>
+      <main style={{ padding: '0 48px 120px', marginTop: '15px' }}>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '30px', maxWidth: '1200px', margin: '0 auto' }}>
           {ALL_REVIEWS.map((review, idx) => (
-            <div 
-              key={idx} 
-              className="team-card reveal" 
+            <div
+              key={idx}
+              className="team-card reveal"
               style={{ textAlign: 'left', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}
             >
               <div>

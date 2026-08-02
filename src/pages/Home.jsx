@@ -3,22 +3,125 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { 
-  Smile, Sparkles, Flower2, Stethoscope, ShieldCheck, 
-  HeartHandshake, Award, Baby, Flame, Layers, 
-  Phone, Mail, MapPin, Clock, Activity 
+import {
+  Smile, Sparkles, Flower2, Stethoscope, ShieldCheck,
+  HeartHandshake, Award, Baby, Flame, Layers,
+  Phone, Mail, MapPin, Clock, Activity
 } from 'lucide-react';
 import HeroCanvas from '../components/HeroCanvas';
 import BASlider from '../components/BASlider';
 import Testimonials from '../components/Testimonials';
 import BookingForm from '../components/BookingForm';
+import ClinicSlider from '../components/ClinicSlider';
+import DraggableCarousel from '../components/DraggableCarousel';
+
+import clinicAboutImg from '../assets/clinic-about.jpg';
+import logoWhite from '../assets/logo-white.png';
+import loaderLogo from '../assets/loader-logo.png';
+import smileBefore from '../assets/transformations/smile-before.png';
+import smileAfter from '../assets/transformations/smile-after.png';
+import whiteningBefore from '../assets/transformations/whitening-before.png';
+import whiteningAfter from '../assets/transformations/whitening-after.png';
+import skinBefore from '../assets/transformations/skin-before.png';
+import skinAfter from '../assets/transformations/skin-after.png';
+import toothPainImg from '../assets/Targeted_Treatments/toothpain.jpg';
+import missingTeethImg from '../assets/Targeted_Treatments/missingteeth.jpg';
+import smileCorrectionImg from '../assets/Targeted_Treatments/smilecorrection.jpg';
+import childrenDentistImg from '../assets/Targeted_Treatments/childrendentist.jpg';
+import skinConcernImg from '../assets/Targeted_Treatments/skinconcern.jpg';
+import facialAestheticsImg from '../assets/Targeted_Treatments/facialaesthetics.jpg';
+import hairfallImg from '../assets/Targeted_Treatments/Hairfall&Thinning.jpg';
+import teethWhiteningImg from '../assets/Targeted_Treatments/teethwhitening.jpg';
+import clearAlignersImg from '../assets/Targeted_Treatments/ClearAligners&Braces.jpg';
+import laserSkinImg from '../assets/Targeted_Treatments/LaserSkinResurfacing.jpg';
+import scalpGfcImg from '../assets/Targeted_Treatments/Scalp&FollicleGFC.jpg';
+import preventiveCleaningImg from '../assets/Targeted_Treatments/PreventiveDentalCleaning.jpg';
+
+const CONCERNS = [
+  {
+    icon: <Stethoscope size={22} color="var(--gold-light)" />,
+    title: "Tooth Pain or Decay",
+    desc: "Experience relief with advanced, painless root canal treatment (RCT) using modern techniques.",
+    image: toothPainImg
+  },
+  {
+    icon: <Layers size={22} color="var(--gold-light)" />,
+    title: "Missing Teeth",
+    desc: "Restore function and confidence with dental implants, fixed teeth, and full mouth rehabilitation.",
+    image: missingTeethImg
+  },
+  {
+    icon: <Smile size={22} color="var(--gold-light)" />,
+    title: "Smile Correction",
+    desc: "Enhance your appearance with smile designing, veneers, teeth whitening, and invisible aligners.",
+    image: smileCorrectionImg
+  },
+  {
+    icon: <Baby size={22} color="var(--gold-light)" />,
+    title: "Children’s Dentistry",
+    desc: "Gentle, preventive, and stress-free dental care tailored for children with dedicated play corners.",
+    image: childrenDentistImg
+  },
+  {
+    icon: <Sparkles size={22} color="var(--gold-light)" />,
+    title: "Skin Concerns",
+    desc: "Target acne, pigmentation, dullness, and aging with clinically proven dermatological treatments.",
+    image: skinConcernImg
+  },
+  {
+    icon: <Flower2 size={22} color="var(--gold-light)" />,
+    title: "Facial Aesthetics",
+    desc: "Subtle, refined anti-aging enhancements using Botox, dermal fillers, PRP, mesotherapy, and skin boosters.",
+    image: facialAestheticsImg
+  },
+  {
+    icon: <Activity size={22} color="var(--gold-light)" />,
+    title: "Hair Fall & Thinning",
+    desc: "Scientifically guided treatments including PRP, GFC therapy, and scalp care protocols.",
+    image: hairfallImg
+  },
+  {
+    icon: <Sparkles size={22} color="var(--gold-light)" />,
+    title: "Teeth Whitening & Brightening",
+    desc: "Professional laser whitening and stain removal for a radiant, luminous smile in one visit.",
+    image: teethWhiteningImg
+  },
+  {
+    icon: <Smile size={22} color="var(--gold-light)" />,
+    title: "Clear Aligners & Braces",
+    desc: "Discreet orthodontic solutions and custom aligners to align crooked teeth effortlessly.",
+    image: clearAlignersImg
+  },
+  {
+    icon: <Flame size={22} color="var(--gold-light)" />,
+    title: "Laser Skin Resurfacing",
+    desc: "Advanced laser therapies for acne scar reduction, pore tightening, and skin rejuvenation.",
+    image: laserSkinImg
+  },
+  {
+    icon: <Activity size={22} color="var(--gold-light)" />,
+    title: "Scalp & Follicle GFC",
+    desc: "Growth Factor Concentrate (GFC) and regenerative scalp therapy to stimulate dense hair growth.",
+    image: scalpGfcImg
+  },
+  {
+    icon: <ShieldCheck size={22} color="var(--gold-light)" />,
+    title: "Preventive Dental Cleaning",
+    desc: "Comprehensive ultrasonic scaling, stain polishing, and gum health maintenance.",
+    image: preventiveCleaningImg
+  }
+];
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Home() {
   const containerRef = useRef(null);
   const [showPreloader, setShowPreloader] = useState(() => {
-    return !sessionStorage.getItem('smilekraft_loaded');
+    if (window.__hasLoadedApp) {
+      return false;
+    }
+    window.__hasLoadedApp = true;
+    return true;
   });
   const [preloaderCounter, setPreloaderCounter] = useState(0);
   const navigate = useNavigate();
@@ -31,12 +134,11 @@ export default function Home() {
     const preloaderTimeline = gsap.timeline({
       onComplete: () => {
         setShowPreloader(false);
-        sessionStorage.setItem('smilekraft_loaded', 'true');
       }
     });
 
     preloaderTimeline
-      .to('.preloader-logo', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' })
+      .to('.preloader-logo-img, .preloader-logo', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' })
       .to('.preloader-tagline', { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, '-=0.35')
       .to('.preloader-counter', { opacity: 1, duration: 0.3 }, '-=0.2')
       .to({ val: 0 }, {
@@ -243,6 +345,12 @@ export default function Home() {
       {/* Preloader */}
       {showPreloader && (
         <div className="preloader" id="preloader" role="status" aria-label="Loading SmileKraft experience">
+          <img
+            src={loaderLogo}
+            alt="SmileKraft Logo"
+            className="preloader-logo-img"
+            style={{ width: '200px', maxWidth: '85vw', height: 'auto', marginBottom: '8px', opacity: 0, transform: 'translateY(20px)', filter: 'drop-shadow(0 10px 30px rgba(0,0,0,0.5))' }}
+          />
           <div className="preloader-logo" style={{ opacity: 0, transform: 'translateY(20px)' }}>SmileKraft</div>
           <div className="preloader-tagline" style={{ opacity: 0, transform: 'translateY(10px)' }}>Dental & Aesthetics</div>
           <div className="preloader-line">
@@ -297,7 +405,7 @@ export default function Home() {
             <button className="btn-primary" id="btn-explore" onClick={() => navigate('/treatments')}>
               <span>Explore Services</span>
             </button>
-            <button className="btn-secondary" id="btn-consultation" onClick={() => window.open('https://wa.me/919876543210?text=Hi%20SmileKraft,%20I%20would%20like%20to%20book%20a%20consultation.', '_blank')}>
+            <button className="btn-secondary" id="btn-consultation" onClick={() => window.open('https://wa.me/919600088199?text=Hi%20SmileKraft,%20I%20would%20like%20to%20book%20a%20consultation.', '_blank')}>
               Book Consultation
             </button>
           </div>
@@ -340,14 +448,31 @@ export default function Home() {
         <section className="section about" id="about">
           <div className="about-grid">
             <div className="about-visual reveal-left">
-              <div className="about-image-main"></div>
-              <div className="about-image-accent">
-                <div style={{ textAlign: 'center' }}>
-                  <div className="about-accent-number">15+</div>
-                  <div className="about-accent-label">Years of Excellence</div>
+              <div className="about-image-main" style={{ background: 'transparent', padding: 0 }}>
+                <ClinicSlider />
+              </div>
+
+              {/* Integrated Compact Stats Counter */}
+              <div className="about-stats-container">
+                <div className="about-stat-item">
+                  <div className="about-stat-number stat-number" data-target="15">0+</div>
+                  <div className="about-stat-label">Years Experience</div>
+                </div>
+                <div className="about-stat-item">
+                  <div className="about-stat-number stat-number" data-target="10000">0+</div>
+                  <div className="about-stat-label">Happy Patients</div>
+                </div>
+                <div className="about-stat-item">
+                  <div className="about-stat-number stat-number" data-target="25">0+</div>
+                  <div className="about-stat-label">Expert Specialists</div>
+                </div>
+                <div className="about-stat-item">
+                  <div className="about-stat-number stat-number" data-target="50">0+</div>
+                  <div className="about-stat-label">Treatments Available</div>
                 </div>
               </div>
             </div>
+
             <div className="about-text reveal-right">
               <div className="section-label">
                 <span className="section-label-line"></span>
@@ -357,8 +482,8 @@ export default function Home() {
                 SmileKraft <span className="gold">Dental & Aesthetics</span>
               </h2>
               <p className="about-desc">
-                SmileKraft Dental & Aesthetics is a modern dental and aesthetic clinic located in the heart of Ambattur, Chennai. 
-                At SmileKraft Dental & Aesthetics, we believe every smile reflects confidence, health, and individuality. 
+                SmileKraft Dental & Aesthetics is a modern dental and aesthetic clinic located in the heart of Ambattur, Chennai.
+                At SmileKraft Dental & Aesthetics, we believe every smile reflects confidence, health, and individuality.
                 Our approach is centered on delivering pain-free treatments, natural results, and long-term patient satisfaction.
                 We bring together advanced dentistry, aesthetic medicine, and dermatology to offer a comprehensive, patient-focused experience under one roof.
               </p>
@@ -375,16 +500,16 @@ export default function Home() {
           </div>
 
           {/* Why Patients Choose SmileKraft */}
-          <div className="reveal" style={{ marginTop: '80px', paddingTop: '60px', borderTop: '1px solid rgba(212,175,55,0.08)' }}>
+          <div className="reveal" style={{ marginTop: '45px', paddingTop: '30px', borderTop: '1px solid rgba(212,175,55,0.08)' }}>
             <div className="section-label" style={{ justifyContent: 'center' }}>
               <span className="section-label-line"></span>
               Why Choose SmileKraft
               <span className="section-label-line"></span>
             </div>
-            <h3 className="section-title" style={{ textAlign: 'center', fontSize: '2rem', marginBottom: '40px' }}>
+            <h3 className="section-title" style={{ textAlign: 'center', fontSize: '2rem', marginBottom: '24px' }}>
               Designed for Your <span className="gold">Comfort & Care</span>
             </h3>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px', maxWidth: '1200px', margin: '0 auto' }}>
+            <div className="why-choose-grid">
               <div style={{ background: 'var(--card-bg)', border: '1px solid var(--border-color)', padding: '30px', transition: 'transform 0.3s' }} className="service-card">
                 <h4 style={{ color: 'var(--gold-light)', fontSize: '1.1rem', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <Stethoscope size={18} color="var(--gold-light)" /> Clinical Mastery
@@ -425,57 +550,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Concerns & Solutions Section */}
-        <section className="section concerns" id="concerns" style={{ background: 'var(--navy-deep)' }}>
-          <div className="services-header">
-            <div className="section-label reveal">
-              <span className="section-label-line"></span>
-              Your Concerns, Our Solutions
-            </div>
-            <h2 className="section-title reveal">
-              Targeted Treatments for <span className="gold">Your Needs</span>
-            </h2>
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px', maxWidth: '1200px', margin: '0 auto' }}>
-            <div className="service-card reveal" style={{ border: '1px solid var(--border-color)' }}>
-              <Flame size={24} color="var(--gold-light)" style={{ marginBottom: '16px' }} />
-              <h3 className="service-title">Tooth Pain or Decay</h3>
-              <p className="service-desc">Experience relief with advanced, painless root canal treatment (RCT) using modern techniques.</p>
-            </div>
-            <div className="service-card reveal" style={{ border: '1px solid var(--border-color)' }}>
-              <Layers size={24} color="var(--gold-light)" style={{ marginBottom: '16px' }} />
-              <h3 className="service-title">Missing Teeth</h3>
-              <p className="service-desc">Restore function and confidence with dental implants, fixed teeth, and full mouth rehabilitation.</p>
-            </div>
-            <div className="service-card reveal" style={{ border: '1px solid var(--border-color)' }}>
-              <Sparkles size={24} color="var(--gold-light)" style={{ marginBottom: '16px' }} />
-              <h3 className="service-title">Smile Correction</h3>
-              <p className="service-desc">Enhance your appearance with smile designing, veneers, teeth whitening, and invisible aligners.</p>
-            </div>
-            <div className="service-card reveal" style={{ border: '1px solid var(--border-color)' }}>
-              <Baby size={24} color="var(--gold-light)" style={{ marginBottom: '16px' }} />
-              <h3 className="service-title">Children’s Dentistry</h3>
-              <p className="service-desc">Gentle, preventive, and stress-free dental care tailored for children.</p>
-            </div>
-            <div className="service-card reveal" style={{ border: '1px solid var(--border-color)' }}>
-              <Flower2 size={24} color="var(--gold-light)" style={{ marginBottom: '16px' }} />
-              <h3 className="service-title">Skin Concerns</h3>
-              <p className="service-desc">Target acne, pigmentation, dullness, and aging with clinically proven dermatological treatments.</p>
-            </div>
-            <div className="service-card reveal" style={{ border: '1px solid var(--border-color)' }}>
-              <Sparkles size={24} color="var(--gold-light)" style={{ marginBottom: '16px' }} />
-              <h3 className="service-title">Facial Aesthetics</h3>
-              <p className="service-desc">Subtle, refined anti-aging enhancements using Botox, dermal fillers, PRP, mesotherapy, and skin boosters.</p>
-            </div>
-            <div className="service-card reveal" style={{ border: '1px solid var(--border-color)' }}>
-              <Activity size={24} color="var(--gold-light)" style={{ marginBottom: '16px' }} />
-              <h3 className="service-title">Hair Fall & Thinning</h3>
-              <p className="service-desc">Scientifically guided treatments including PRP, GFC therapy, and scalp care protocols.</p>
-            </div>
-          </div>
-        </section>
-
-        {/* Services Section */}
+        {/* Our Core Services Section (Placed right below About Us) */}
         <section className="section services" id="services">
           <div className="services-header">
             <div className="section-label reveal">
@@ -506,25 +581,19 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Stats Section */}
-        <section className="stats-section" aria-label="Key statistics">
-          <div className="stats-grid">
-            <div className="stat-item reveal">
-              <div className="stat-number" data-target="15">0+</div>
-              <div className="stat-label">Years Experience</div>
+        {/* Your Concerns, Our Solutions Section */}
+        <section className="section concerns" id="concerns" style={{ background: 'var(--navy-deep)' }}>
+          <div className="services-header">
+            <div className="section-label reveal">
+              <span className="section-label-line"></span>
+              Your Concerns, Our Solutions
             </div>
-            <div className="stat-item reveal">
-              <div className="stat-number" data-target="10000">0+</div>
-              <div className="stat-label">Happy Patients</div>
-            </div>
-            <div className="stat-item reveal">
-              <div className="stat-number" data-target="25">0+</div>
-              <div className="stat-label">Expert Specialists</div>
-            </div>
-            <div className="stat-item reveal">
-              <div className="stat-number" data-target="50">0+</div>
-              <div className="stat-label">Treatments Available</div>
-            </div>
+            <h2 className="section-title reveal">
+              Targeted Treatments for <span className="gold">Your Needs</span>
+            </h2>
+          </div>
+          <div className="reveal">
+            <DraggableCarousel items={CONCERNS} />
           </div>
         </section>
 
@@ -541,9 +610,9 @@ export default function Home() {
             </h2>
           </div>
           <div className="gallery-grid">
-            <BASlider id={1} caseLabel="Smile Design — Porcelain Veneers" />
-            <BASlider id={2} caseLabel="Teeth Whitening — Laser Treatment" />
-            <BASlider id={3} caseLabel="Skin Rejuvenation — Anti-Aging" />
+            <BASlider id={1} caseLabel="Smile Design — Porcelain Veneers" beforeImg={smileBefore} afterImg={smileAfter} />
+            <BASlider id={2} caseLabel="Teeth Whitening — Laser Treatment" beforeImg={whiteningBefore} afterImg={whiteningAfter} />
+            <BASlider id={3} caseLabel="Skin Rejuvenation — Anti-Aging" beforeImg={skinBefore} afterImg={skinAfter} />
           </div>
         </section>
 
@@ -584,8 +653,8 @@ export default function Home() {
                     <Phone size={16} />
                   </div>
                   <div>
-                    <div className="booking-contact-label">Phone</div>
-                    <div className="booking-contact-value">+91 98765 43210</div>
+                    <div className="booking-contact-label">Phone & WhatsApp</div>
+                    <div className="booking-contact-value">+91 96000 88199</div>
                   </div>
                 </div>
                 <div className="booking-contact-item">
@@ -635,7 +704,7 @@ export default function Home() {
             Book your complimentary consultation today and discover
             how SmileKraft can help you achieve the smile of your dreams.
           </p>
-          <button className="btn-primary reveal" id="btn-free-consultation" aria-label="Book a free consultation" onClick={() => window.open('https://wa.me/919876543210?text=Hi%20SmileKraft,%20I%20would%20like%20to%20book%20a%20free%20consultation.', '_blank')}>
+          <button className="btn-primary reveal" id="btn-free-consultation" aria-label="Book a free consultation" onClick={() => window.open('https://wa.me/919600088199?text=Hi%20SmileKraft,%20I%20would%20like%20to%20book%20a%20free%20consultation.', '_blank')}>
             <span>Book Free Consultation</span>
           </button>
         </section>

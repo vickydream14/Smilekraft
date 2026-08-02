@@ -1,14 +1,24 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Sun, Moon } from 'lucide-react';
+import ConstructionBanner from './ConstructionBanner';
+
+import logoWhite from '../assets/logo-white.png';
+import logoDark from '../assets/logo.png';
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('theme') || 'dark';
+  const [bannerVisible, setBannerVisible] = useState(() => {
+    return sessionStorage.getItem('hideConstructionBanner') !== 'true';
   });
+
+  useEffect(() => {
+    // Ensure body light-theme class is removed
+    document.body.classList.remove('light-theme');
+    localStorage.removeItem('theme');
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,20 +28,6 @@ export default function Navbar() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  // Sync theme to document body class
-  useEffect(() => {
-    if (theme === 'light') {
-      document.body.classList.add('light-theme');
-    } else {
-      document.body.classList.remove('light-theme');
-    }
-    localStorage.setItem('theme', theme);
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme(prev => (prev === 'dark' ? 'light' : 'dark'));
-  };
 
   // Close mobile menu on route change
   useEffect(() => {
@@ -43,9 +39,14 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className={`nav ${isScrolled ? 'scrolled' : ''}`} id="mainNav" role="navigation" aria-label="Main Navigation">
+      <ConstructionBanner onDismiss={() => setBannerVisible(false)} />
+      <nav className={`nav ${isScrolled ? 'scrolled' : ''} ${bannerVisible ? 'has-banner' : ''}`} id="mainNav" role="navigation" aria-label="Main Navigation">
         <Link to="/" className="nav-logo" aria-label="SmileKraft Home">
-          SmileKraft <span>Dental & Aesthetics</span>
+          <img 
+            src={logoWhite} 
+            alt="SmileKraft Dental & Aesthetics" 
+            className="nav-logo-img"
+          />
         </Link>
 
         <ul className="nav-links">
@@ -67,20 +68,12 @@ export default function Navbar() {
         </ul>
 
         <div className="nav-right">
-          <button 
-            className="theme-toggle-btn"
-            aria-label="Toggle theme"
-            onClick={toggleTheme}
-            style={{ marginRight: '8px' }}
-          >
-            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
 
           <button
             className="nav-cta"
             id="btn-book-now"
             aria-label="Book an appointment via WhatsApp"
-            onClick={() => window.open('https://wa.me/919876543210?text=Hi%20SmileKraft,%20I%20would%20like%20to%20book%20a%20consultation.', '_blank')}
+            onClick={() => window.open('https://wa.me/919600088199?text=Hi%20SmileKraft,%20I%20would%20like%20to%20book%20a%20consultation.', '_blank')}
           >
             <span>Book Now</span>
           </button>
@@ -116,7 +109,7 @@ export default function Navbar() {
           aria-label="Book Now via WhatsApp"
           onClick={() => {
             setIsMenuOpen(false);
-            window.open('https://wa.me/919876543210?text=Hi%20SmileKraft,%20I%20would%20like%20to%20book%20a%20consultation.', '_blank');
+            window.open('https://wa.me/919600088199?text=Hi%20SmileKraft,%20I%20would%20like%20to%20book%20a%20consultation.', '_blank');
           }}
         >
           <span>Book Now</span>

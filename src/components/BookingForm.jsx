@@ -19,6 +19,7 @@ export default function BookingForm() {
   });
 
   const [submitted, setSubmitted] = useState(false);
+  const [waLink, setWaLink] = useState('');
 
   const validateField = (name, value) => {
     switch (name) {
@@ -39,10 +40,13 @@ export default function BookingForm() {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
     
-    // Clear error message when user starts typing/editing
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: false }));
     }
+  };
+
+  const handleDirectWhatsApp = () => {
+    window.open('https://wa.me/919600088199?text=Hi%20SmileKraft,%20I%20would%20like%20to%20book%20a%20consultation.', '_blank');
   };
 
   const handleSubmit = (e) => {
@@ -60,8 +64,15 @@ export default function BookingForm() {
     const isValid = !Object.values(newErrors).some((isErr) => isErr);
 
     if (isValid) {
+      const text = `Hi SmileKraft Dental & Aesthetics, I would like to book an appointment.\n\n👤 Name: ${formData.name}\n📞 Phone: ${formData.phone}\n✉️ Email: ${formData.email}\n🩺 Service: ${formData.service}\n📅 Preferred Date: ${formData.date || 'Flexible'}\n💬 Note: ${formData.message || 'N/A'}`;
+      const url = `https://wa.me/919600088199?text=${encodeURIComponent(text)}`;
+      
+      setWaLink(url);
       setSubmitted(true);
-      // Trigger a smooth entry animation for the success wrapper
+
+      // Open WhatsApp automatically
+      window.open(url, '_blank');
+
       setTimeout(() => {
         const successEl = document.getElementById('formSuccess');
         if (successEl) {
@@ -73,10 +84,20 @@ export default function BookingForm() {
 
   if (submitted) {
     return (
-      <div className="form-success show" id="formSuccess">
-        <div className="form-success-icon" aria-hidden="true">✓</div>
-        <h4>Appointment Requested!</h4>
-        <p>Thank you for choosing SmileKraft. Our team will contact you within 24 hours to confirm your appointment.</p>
+      <div className="form-success show" id="formSuccess" style={{ textAlign: 'center', padding: '30px' }}>
+        <div className="form-success-icon" aria-hidden="true" style={{ fontSize: '2.5rem', color: 'var(--gold-light)', marginBottom: '15px' }}>✓</div>
+        <h4 style={{ color: 'var(--gold-bright)', fontSize: '1.4rem', marginBottom: '10px' }}>Booking Details Submitted!</h4>
+        <p style={{ color: 'var(--gray)', fontSize: '0.92rem', marginBottom: '20px', lineHeight: '1.6' }}>
+          We are redirecting you to WhatsApp to connect directly with our clinic receptionist (+91 96000 88199).
+        </p>
+        <button
+          type="button"
+          className="btn-primary"
+          onClick={() => window.open(waLink, '_blank')}
+          style={{ width: '100%', padding: '16px' }}
+        >
+          <span>Open WhatsApp Now 💬</span>
+        </button>
       </div>
     );
   }
@@ -84,8 +105,42 @@ export default function BookingForm() {
   return (
     <form id="bookingForm" onSubmit={handleSubmit}>
       <h3>Book <span className="gold">Consultation</span></h3>
-      <p className="form-subtitle">Fill in your details and we'll get back within 24 hours.</p>
+      <p className="form-subtitle">Fill in your details to submit or message us directly via WhatsApp (+91 96000 88199).</p>
       
+      {/* Direct WhatsApp Quick Booking Pill */}
+      <div style={{ marginBottom: '24px' }}>
+        <button
+          type="button"
+          onClick={handleDirectWhatsApp}
+          style={{
+            width: '100%',
+            background: 'linear-gradient(135deg, #25D366 0%, #128C7E 100%)',
+            color: '#ffffff',
+            border: 'none',
+            borderRadius: '8px',
+            padding: '14px 20px',
+            fontWeight: '600',
+            fontSize: '0.85rem',
+            letterSpacing: '0.04em',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '10px',
+            boxShadow: '0 8px 25px rgba(37, 211, 102, 0.25)',
+            cursor: 'pointer',
+            transition: 'transform 0.3s ease'
+          }}
+        >
+          <span>💬 Instant WhatsApp Booking (+91 96000 88199)</span>
+        </button>
+      </div>
+
+      <div style={{ textAlign: 'center', margin: '16px 0', position: 'relative' }}>
+        <span style={{ background: 'var(--navy-deep)', padding: '0 12px', color: 'var(--gray)', fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+          or fill form below
+        </span>
+      </div>
+
       <div className="form-row">
         <div className={`form-group ${errors.name ? 'error' : ''}`} id="nameGroup">
           <label htmlFor="booking-name">Full Name *</label>
@@ -107,7 +162,7 @@ export default function BookingForm() {
             type="tel"
             id="booking-phone"
             name="phone"
-            placeholder="+91 98765 43210"
+            placeholder="+91 96000 88199"
             value={formData.phone}
             onChange={handleInputChange}
             required
@@ -160,6 +215,7 @@ export default function BookingForm() {
             <option value="Skin Rejuvenation">Skin Rejuvenation</option>
             <option value="Botox & Fillers">Botox & Fillers</option>
             <option value="Laser Treatment">Laser Treatment</option>
+            <option value="Pediatric Dentistry">Pediatric Dentistry</option>
             <option value="General Consultation">General Consultation</option>
           </select>
           <span className="error-msg">Please select a service</span>
@@ -180,7 +236,7 @@ export default function BookingForm() {
       </div>
 
       <button type="submit" className="form-submit" id="btn-submit-booking">
-        Book Appointment
+        Submit & Open WhatsApp
       </button>
     </form>
   );

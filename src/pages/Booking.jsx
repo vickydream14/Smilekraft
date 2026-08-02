@@ -1,4 +1,4 @@
-import { useRef, useEffect } from 'react';
+import { useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -8,11 +8,6 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function Booking() {
   const containerRef = useRef(null);
-
-  useEffect(() => {
-    // Redirect to WhatsApp immediately on mount
-    window.location.href = 'https://wa.me/919876543210?text=Hi%20SmileKraft,%20I%20would%20like%20to%20book%20a%20consultation.';
-  }, []);
 
   useGSAP(() => {
     // Scroll reveal animation for the booking container box
@@ -45,7 +40,7 @@ export default function Booking() {
           Schedule your <span className="gold">Consultation</span>
         </h1>
         <p className="hero-subtitle" style={{ margin: '0 auto' }}>
-          Begin your journey to a more confident self today.
+          Begin your journey to a more confident self today. Connect with us via form or direct WhatsApp (+91 96000 88199).
         </p>
       </header>
 

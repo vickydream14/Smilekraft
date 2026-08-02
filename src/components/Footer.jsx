@@ -34,8 +34,13 @@ export default function Footer() {
           <div className="footer-heading">Contact</div>
           <ul className="footer-links">
             <li>
-              <a href="tel:+919876543210" aria-label="Call us at +91 98765 43210">
-                +91 98765 43210
+              <a href="tel:+919600088199" aria-label="Call us at +91 96000 88199">
+                +91 96000 88199
+              </a>
+            </li>
+            <li>
+              <a href="https://wa.me/919600088199?text=Hi%20SmileKraft,%20I%20would%20like%20to%20book%20a%20consultation." target="_blank" rel="noopener noreferrer" style={{ color: 'var(--gold-light)' }}>
+                💬 WhatsApp: +91 96000 88199
               </a>
             </li>
             <li>
@@ -59,9 +64,11 @@ export default function Footer() {
       <div className="footer-bottom">
         <span className="footer-copy">© 2026 SmileKraft Dental & Aesthetics. All rights reserved.</span>
         <div className="footer-social">
-          <a href="#" aria-label="Follow us on Instagram">Instagram</a>
-          <a href="#" aria-label="Follow us on Facebook">Facebook</a>
-          <a href="#" aria-label="Follow us on LinkedIn">LinkedIn</a>
+          <a href="https://www.instagram.com/thesmilekraft/" target="_blank" rel="noopener noreferrer" aria-label="Follow SmileKraft on Instagram" style={{ color: 'var(--gold-light)' }}>
+            Instagram (@thesmilekraft)
+          </a>
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Facebook">Facebook</a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Follow us on LinkedIn">LinkedIn</a>
         </div>
       </div>
     </footer>

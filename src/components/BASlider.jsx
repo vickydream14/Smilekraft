@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 
-export default function BASlider({ caseLabel, beforeText = "Before", afterText = "After", id }) {
+export default function BASlider({ caseLabel, beforeText = "Before", afterText = "After", beforeImg, afterImg, id }) {
   const [sliderPct, setSliderPct] = useState(50);
   const containerRef = useRef(null);
   const isDragging = useRef(false);
@@ -93,8 +93,14 @@ export default function BASlider({ caseLabel, beforeText = "Before", afterText =
         onTouchEnd={handleTouchEnd}
       >
         {/* After component background */}
-        <div className="ba-after" style={{ fontSize: '1.1rem' }}>
-          {afterText}
+        <div 
+          className="ba-after" 
+          style={{ 
+            fontSize: '1.1rem',
+            ...(afterImg ? { backgroundImage: `url(${afterImg})`, backgroundSize: 'cover', backgroundPosition: 'center' } : {}) 
+          }}
+        >
+          {!afterImg && afterText}
         </div>
         
         {/* Before component background with dynamic clip-path */}
@@ -102,10 +108,11 @@ export default function BASlider({ caseLabel, beforeText = "Before", afterText =
           className="ba-before" 
           style={{ 
             fontSize: '1.1rem',
-            clipPath: `inset(0 ${100 - sliderPct}% 0 0)` 
+            clipPath: `inset(0 ${100 - sliderPct}% 0 0)`,
+            ...(beforeImg ? { backgroundImage: `url(${beforeImg})`, backgroundSize: 'cover', backgroundPosition: 'center' } : {}) 
           }}
         >
-          {beforeText}
+          {!beforeImg && beforeText}
         </div>
 
         {/* Dynamic Handle line */}
